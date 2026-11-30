@@ -29,11 +29,29 @@ val admobBannerPlacementKeys = listOf(
     "ADMOB_BANNER_TET_PHOTOS_ID",
     "ADMOB_BANNER_MUSIC_SELECTION_ID"
 )
+// Separate Rewarded & Interstitial units by screen/feature group for targeted bidding & eCPM floors.
+// Optional: empty keys fall back to ADMOB_REWARDED_ID / ADMOB_INTERSTITIAL_ID.
+val admobRewardedGroupKeys = listOf(
+    "ADMOB_REWARDED_ACTION_GAMES_ID",
+    "ADMOB_REWARDED_BOARD_GAMES_ID",
+    "ADMOB_REWARDED_LUCKY_ID",
+    "ADMOB_REWARDED_FEATURE_ID"
+)
+val admobInterstitialGroupKeys = listOf(
+    "ADMOB_INTERSTITIAL_ACTION_GAMES_ID",
+    "ADMOB_INTERSTITIAL_BOARD_GAMES_ID",
+    "ADMOB_INTERSTITIAL_LUCKY_ID",
+    "ADMOB_INTERSTITIAL_FEATURE_ID"
+)
 fun admobBannerId(key: String): String = admobProperty(key).ifEmpty { admobProperty("ADMOB_BANNER_ID") }
+fun admobRewardedId(key: String): String = admobProperty(key).ifEmpty { admobProperty("ADMOB_REWARDED_ID") }
+fun admobInterstitialId(key: String): String = admobProperty(key).ifEmpty { admobProperty("ADMOB_INTERSTITIAL_ID") }
 val invalidAdmobKeys = admobReleaseKeys.filter {
     val value = admobProperty(it)
     value.isEmpty() || value.startsWith(admobTestPublisher)
-} + admobBannerPlacementKeys.filter { admobProperty(it).startsWith(admobTestPublisher) }
+} + (admobBannerPlacementKeys + admobRewardedGroupKeys + admobInterstitialGroupKeys).filter {
+    admobProperty(it).startsWith(admobTestPublisher)
+}
 
 android {
     namespace = "online.duolap.tetviet"
@@ -56,7 +74,9 @@ android {
         // Firebase Analytics + Crashlytics chỉ thu thập ở bản release (bản debug tắt, xem buildTypes.debug)
         manifestPlaceholders["firebaseCollectionEnabled"] = "true"
         buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobTestRewardedId\"")
+        admobRewardedGroupKeys.forEach { buildConfigField("String", it, "\"$admobTestRewardedId\"") }
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobTestInterstitialId\"")
+        admobInterstitialGroupKeys.forEach { buildConfigField("String", it, "\"$admobTestInterstitialId\"") }
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobTestBannerId\"")
         admobBannerPlacementKeys.forEach { buildConfigField("String", it, "\"$admobTestBannerId\"") }
         buildConfigField("String", "ADMOB_APP_OPEN_ID", "\"$admobTestAppOpenId\"")
@@ -89,7 +109,9 @@ android {
             signingConfig = signingConfigs.getByName("release")
             manifestPlaceholders["admobAppId"] = admobProperty("ADMOB_APP_ID")
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"${admobProperty("ADMOB_REWARDED_ID")}\"")
+            admobRewardedGroupKeys.forEach { buildConfigField("String", it, "\"${admobRewardedId(it)}\"") }
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admobProperty("ADMOB_INTERSTITIAL_ID")}\"")
+            admobInterstitialGroupKeys.forEach { buildConfigField("String", it, "\"${admobInterstitialId(it)}\"") }
             buildConfigField("String", "ADMOB_BANNER_ID", "\"${admobProperty("ADMOB_BANNER_ID")}\"")
             admobBannerPlacementKeys.forEach { buildConfigField("String", it, "\"${admobBannerId(it)}\"") }
             buildConfigField("String", "ADMOB_APP_OPEN_ID", "\"${admobProperty("ADMOB_APP_OPEN_ID")}\"")
@@ -161,9 +183,11 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
-    // Google Mobile Ads (AdMob)
+    // Google Mobile Ads (AdMob) & Mediation Bidding (Meta Audience Network, Pangle)
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
+    implementation(libs.mediation.facebook)
+    implementation(libs.mediation.pangle)
 
     // Google Play In-App Billing
     implementation(libs.billing.ktx)

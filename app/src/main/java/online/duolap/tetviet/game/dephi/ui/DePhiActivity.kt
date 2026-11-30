@@ -103,6 +103,11 @@ class DePhiActivity : AppCompatActivity(), DePhiGameView.Listener {
         binding.btnShopStart.setSafeOnClickListener { openShop() }
         binding.btnShopResult.setSafeOnClickListener { openShop() }
         applySkin(GoatSkin.fromId(prefs.selectedSkin))
+        adManager.preloadScreenAds(
+            AdPlacement.DE_PHI_REVIVE,
+            AdPlacement.DE_PHI_DOUBLE_COINS,
+            AdPlacement.DE_PHI_BREAK
+        )
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = handleBack()
         })

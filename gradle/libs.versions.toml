@@ -16,8 +16,10 @@ kotlin = "2.2.20"
 ksp = "2.2.20-2.0.4"
 crashlytics = "3.0.3"
 hilt = "2.60.1"
-playServicesAds = "23.6.0"
-ump = "3.1.0"
+playServicesAds = "25.5.0"
+ump = "4.0.0"
+mediationFacebook = "6.22.1.0"
+mediationPangle = "8.4.0.5.0"
 billing = "8.0.0"
 appUpdate = "2.1.0"
 
@@ -49,6 +51,8 @@ hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt"
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 user-messaging-platform = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
 play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
+mediation-facebook = { module = "com.google.ads.mediation:facebook", version.ref = "mediationFacebook" }
+mediation-pangle = { module = "com.google.ads.mediation:pangle", version.ref = "mediationPangle" }
 billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 play-app-update = { module = "com.google.android.play:app-update", version.ref = "appUpdate" }
 play-app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "appUpdate" }

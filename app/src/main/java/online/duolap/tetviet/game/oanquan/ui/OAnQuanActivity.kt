@@ -133,6 +133,11 @@ class OAnQuanActivity : AppCompatActivity() {
         updateModeDisplay()
         updateCoinsView()
         binding.effectsView.setAmbientPetals(true)
+        adManager.preloadScreenAds(
+            AdPlacement.OAN_QUAN_HINT,
+            AdPlacement.OAN_QUAN_DOUBLE_COINS,
+            AdPlacement.OAN_QUAN_BREAK
+        )
         startNewGame()
     }
 

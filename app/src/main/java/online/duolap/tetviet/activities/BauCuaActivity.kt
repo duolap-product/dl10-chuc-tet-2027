@@ -103,6 +103,7 @@ class BauCuaActivity : AppCompatActivity() {
         updateTotalBetDisplay()
         updateDiceViews(currentDice)
         setInputEnabled(true)
+        adManager.preloadScreenAds(AdPlacement.BAUCUA_EXTRA_COINS)
     }
 
     private fun observeCoins() {

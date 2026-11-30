@@ -42,6 +42,7 @@ import online.duolap.tetviet.R
 import online.duolap.tetviet.adapter.CountdownPagerAdapter
 import online.duolap.tetviet.ads.AdConsentManager
 import online.duolap.tetviet.ads.AdManager
+import online.duolap.tetviet.ads.AdPlacement
 import online.duolap.tetviet.ads.AppOpenGate
 import online.duolap.tetviet.analytics.AppAnalytics
 import online.duolap.tetviet.analytics.AppCrashlytics
@@ -184,11 +185,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun initAdsWithConsent() {
         if (vipPreferences.isVip.value) return
+        val onConsentReady = {
+            adManager.initialize()
+            adManager.preloadScreenAds(AdPlacement.DAILY_CHECKIN_DOUBLE, AdPlacement.UNLOCK_FEATURE)
+        }
         adConsentManager.gatherConsent(this) { canRequestAds ->
-            if (canRequestAds) adManager.initialize()
+            if (canRequestAds) onConsentReady()
         }
         if (adConsentManager.canRequestAds) {
-            adManager.initialize()
+            onConsentReady()
         }
     }
 
@@ -643,6 +648,18 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener {
                 dialog.dismiss()
                 adConsentManager.showPrivacyOptionsForm(this@MainActivity)
+            }
+        }
+
+        view.findViewById<android.view.View>(R.id.layoutAdInspectorSetting)?.apply {
+            visibility = if (BuildConfig.DEBUG) android.view.View.VISIBLE else android.view.View.GONE
+            setOnClickListener {
+                dialog.dismiss()
+                adManager.openAdInspector(this@MainActivity) { errorMsg ->
+                    if (!errorMsg.isNullOrBlank()) {
+                        Toast.makeText(this@MainActivity, errorMsg, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         }
 

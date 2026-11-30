@@ -132,6 +132,7 @@ class CardMakerActivity : AppCompatActivity() {
         setupViews()
         setupWishTextTransform()
         setupObservers()
+        adManager.preloadScreenAds(AdPlacement.UNLOCK_FEATURE, AdPlacement.CARD_SAVED)
     }
 
     private fun setupObservers() {

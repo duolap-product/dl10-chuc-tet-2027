@@ -144,6 +144,7 @@ class WishingTreeActivity : AppCompatActivity() {
         observeData()
 
         repository.warmUp()
+        adManager.preloadScreenAds(AdPlacement.WISHING_EXTRA_WISH, AdPlacement.WISHING_LANTERN_BREAK)
         lifecycleScope.launch {
             repository.ensureInitialWishesSeeded()
             // Tải lên điều ước còn chờ (viết lúc mất mạng), rồi lấy lá cộng đồng + lời chúc mới

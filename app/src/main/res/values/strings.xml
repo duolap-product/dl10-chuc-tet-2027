@@ -517,6 +517,8 @@
     <string name="msg_ad_not_ready">Video quảng cáo chưa sẵn sàng, bạn thử lại sau ít phút nhé.</string>
     <string name="settings_privacy_options_title">Tùy chọn quyền riêng tư</string>
     <string name="settings_privacy_options_desc">Quản lý lựa chọn đồng ý quảng cáo</string>
+    <string name="settings_ad_inspector_title">Ad Inspector (Kiểm tra đấu giá)</string>
+    <string name="settings_ad_inspector_desc">Xem trạng thái AdMob, Meta, Pangle (chỉ bản Debug)</string>
     <!-- Nội dung mẫu trong ảnh xem trước widget -->
     <string name="widget_tet_arrived_title">Chúc Mừng Năm Mới!</string>
     <string name="settings_add_widget_title">Thêm widget đếm ngược</string>

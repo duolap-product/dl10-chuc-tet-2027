@@ -64,12 +64,27 @@
 -dontwarn com.google.firebase.**
 
 # ------------------------------------------------------------------------------
-# 6. Google Mobile Ads (AdMob)
+# 6. Google Mobile Ads (AdMob) & Mediation Bidding (Meta, Pangle)
 # ------------------------------------------------------------------------------
 -keep public class com.google.android.gms.ads.** { public *; }
 -keep public class com.google.ads.** { public *; }
+-keep class com.google.ads.mediation.** { *; }
 -keep class com.google.android.gms.ads.mediation.** { *; }
 -dontwarn com.google.android.gms.ads.**
+
+# Meta Audience Network Adapter
+-keep class com.facebook.ads.** { *; }
+-dontwarn com.facebook.ads.internal.**
+-dontwarn com.facebook.infer.annotation.**
+
+# Pangle (TikTok for Business) Adapter & SDK
+-keep class com.bytedance.sdk.** { *; }
+-keep class com.bytedance.adsdk.** { *; }
+-keep class com.bytedance.mobsec.** { *; }
+-keep class com.bytedance.applog.** { *; }
+-keep class com.pgl.ssdk.** { *; }
+-keep class com.tiktok.** { *; }
+-dontwarn com.amazon.**
 
 # ------------------------------------------------------------------------------
 # 7. Google Play In-App Billing & In-App Update

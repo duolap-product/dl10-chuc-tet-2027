@@ -518,6 +518,8 @@
     <string name="msg_ad_not_ready">The video ad isn\'t ready yet. Please try again in a moment.</string>
     <string name="settings_privacy_options_title">Privacy options</string>
     <string name="settings_privacy_options_desc">Manage your ad consent choices</string>
+    <string name="settings_ad_inspector_title">Ad Inspector (Mediation Debug)</string>
+    <string name="settings_ad_inspector_desc">Inspect AdMob, Meta &amp; Pangle bidders (Debug only)</string>
     <!-- Nội dung mẫu trong ảnh xem trước widget -->
     <string name="widget_tet_arrived_title">Happy Lunar New Year!</string>
     <string name="settings_add_widget_title">Add countdown widget</string>

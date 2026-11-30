@@ -96,6 +96,11 @@ class DapChuotActivity : AppCompatActivity() {
         updateCoinsView()
         resetTimerBar()
         showStartScreen()
+        adManager.preloadScreenAds(
+            AdPlacement.DAP_CHUOT_REVIVE,
+            AdPlacement.DAP_CHUOT_DOUBLE_COINS,
+            AdPlacement.DAP_CHUOT_BREAK
+        )
     }
 
     private fun setupWindowInsets() {

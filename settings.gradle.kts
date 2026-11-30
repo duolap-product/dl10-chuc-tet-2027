@@ -19,6 +19,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Pangle (TikTok for Business) SDK & AdMob Mediation Adapter
+        maven { url = uri("https://artifact.bytedance.com/repository/pangle/") }
     }
 }
 

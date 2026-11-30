@@ -84,6 +84,42 @@ object AppAnalytics {
     }
 
     /**
+     * Ghi nhận doanh thu từng lượt hiển thị quảng cáo (ILRD) và mạng đấu giá thắng thầu.
+     * Dùng tên sự kiện riêng `ad_paid_impression` để không đếm trùng với `ad_impression` tự động
+     * khi AdMob liên kết với Firebase.
+     */
+    fun logAdPaidImpression(
+        format: String,
+        placement: String,
+        adUnitId: String,
+        adSourceName: String,
+        adSourceId: String,
+        adSourceInstance: String,
+        adapterKey: String,
+        currencyCode: String,
+        valueAmount: Double,
+        valueMicros: Long,
+        precision: String
+    ) {
+        try {
+            val bundle = Bundle().apply {
+                putString(FirebaseAnalytics.Param.CURRENCY, currencyCode)
+                putDouble(FirebaseAnalytics.Param.VALUE, valueAmount)
+                putLong("value_micros", valueMicros)
+                putString("precision", precision)
+                putString("ad_format", format)
+                putString("placement", placement)
+                putString("ad_unit_id", adUnitId)
+                putString("ad_source", adSourceName)
+                putString("ad_source_id", adSourceId)
+                putString("ad_source_instance", adSourceInstance)
+                putString("adapter", adapterKey)
+            }
+            firebaseAnalytics?.logEvent("ad_paid_impression", bundle)
+        } catch (_: Exception) {}
+    }
+
+    /**
      * Ghi nhận sự kiện tùy chỉnh
      */
     fun logEvent(eventName: String, params: Bundle? = null) {

@@ -82,6 +82,7 @@ class LuckyWheelActivity : AppCompatActivity() {
 
         AppAnalytics.logScreenView("LuckyWheelActivity")
         AppCrashlytics.log("LuckyWheelActivity onCreate")
+        adManager.preloadScreenAds(AdPlacement.LUCKY_WHEEL_SPIN)
     }
 
     private fun setupWindowInsets() {

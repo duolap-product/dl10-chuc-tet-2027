@@ -117,6 +117,7 @@ class XoActivity : AppCompatActivity() {
         applyCosmetics()
         setupMenu()
         setupGame()
+        adManager.preloadScreenAds(AdPlacement.XO_DOUBLE_COINS, AdPlacement.XO_BREAK)
 
         binding.btnBack.setSafeOnClickListener { handleBack() }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
