@@ -196,6 +196,13 @@ class OAnQuanActivity : AppCompatActivity() {
         hideResult()
 
         gameState = OAnQuanEngine.createInitialState()
+
+        // Random ai đi trước (50/50) ở chế độ chơi với Máy
+        if (currentMode == OAnQuanPreferences.MODE_AI && kotlin.random.Random.nextBoolean()) {
+            gameState.currentTurn = PlayerSide.PLAYER_2
+        }
+        val firstMoverName = if (gameState.currentTurn == PlayerSide.PLAYER_1) player1Name() else opponentName()
+
         undoSnapshot = null
         freeHintUsed = false
         resultUndoUsed = false
@@ -214,7 +221,7 @@ class OAnQuanActivity : AppCompatActivity() {
             playIntro()
             binding.boardView.playDealIn(gameState, lifecycleScope) {
                 isAnimating = false
-                showBanner(getString(R.string.oanquan_first_move, player1Name()), Color.parseColor("#FFFFEB3B"), 28f)
+                showBanner(getString(R.string.oanquan_first_move, firstMoverName), Color.parseColor("#FFFFEB3B"), 28f)
                 onTurnReady()
             }
         }

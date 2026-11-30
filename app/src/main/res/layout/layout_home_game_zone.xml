@@ -257,6 +257,94 @@
             android:src="@drawable/ic_dp_goat_run1" />
     </FrameLayout>
 
+    <!-- Game mới: Cờ X-O Đón Tết -->
+    <FrameLayout
+        android:id="@+id/cardXo"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_xo_featured_card"
+        android:clickable="true"
+        android:contentDescription="@string/xo_title"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="100dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingStart="12dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_game_badge_gold"
+                    android:fontFamily="@font/arimo_bold"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="3dp"
+                    android:text="@string/game_zone_badge_new"
+                    android:textColor="#7A090D"
+                    android:textSize="9sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/lobster_regular"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:shadowColor="#80000000"
+                    android:shadowDy="1.5"
+                    android:shadowRadius="2"
+                    android:text="@string/xo_title"
+                    android:textColor="#FFF3C4"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/arimo_regular"
+                android:includeFontPadding="false"
+                android:text="@string/xo_home_desc"
+                android:textColor="#E3FFF1"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/bg_play_pill"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="@string/game_zone_play_now"
+                android:textColor="#7A090D"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ivXoArt"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="12dp"
+            android:importantForAccessibility="no"
+            android:rotation="-6"
+            android:src="@drawable/bg_xo_home_art" />
+    </FrameLayout>
+
     <!-- 3 game -->
     <LinearLayout
         android:layout_width="match_parent"

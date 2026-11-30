@@ -23,6 +23,7 @@ import online.duolap.tetviet.databinding.ItemHomeGameCardBinding
 import online.duolap.tetviet.databinding.LayoutHomeGameZoneBinding
 import online.duolap.tetviet.game.dapchuot.ui.DapChuotActivity
 import online.duolap.tetviet.game.dephi.ui.DePhiActivity
+import online.duolap.tetviet.game.xo.ui.XoActivity
 import online.duolap.tetviet.game.oanquan.ui.OAnQuanActivity
 import online.duolap.tetviet.views.CoinFlyAnimator
 import online.duolap.tetviet.views.setSafeOnClickListener
@@ -73,6 +74,11 @@ class HomeGameZoneController(
             AppAnalytics.logFeatureClick("game_zone_de_phi")
             DePhiActivity.start(activity)
         }
+        zone.cardXo.setSafeOnClickListener {
+            AppAnalytics.logFeatureClick("xo")
+            AppAnalytics.logFeatureClick("game_zone_xo")
+            XoActivity.start(activity)
+        }
         zone.btnCheckIn.setSafeOnClickListener { openCheckIn("home_card") }
         zone.cardCheckIn.setSafeOnClickListener { openCheckIn("home_card") }
         zone.chipCoinBalance.setSafeOnClickListener { openCheckIn("coin_chip") }
@@ -106,6 +112,7 @@ class HomeGameZoneController(
         zone.btnCheckIn.scaleX = 1f
         zone.btnCheckIn.scaleY = 1f
         zone.ivDePhiGoat.translationY = 0f
+        zone.ivXoArt.rotation = -6f
         zone.ivDePhiGold.translationY = 0f
     }
 
@@ -220,6 +227,7 @@ class HomeGameZoneController(
         } else 0f
         // Dê trên thẻ nổi bật nhún nhảy, đồng vàng lơ lửng
         zone.ivDePhiGoat.translationY = (-7 * density * kotlin.math.abs(sin(f * 4 * PI))).toFloat()
+        zone.ivXoArt.rotation = (-6 + 4 * sin(f * 2 * PI + 0.8)).toFloat()
         zone.ivDePhiGold.translationY = (3 * density * sin(f * 2 * PI + 1)).toFloat()
         val pulse = if (available) (1 + 0.035 * sin(f * 6 * PI)).toFloat() else 1f
         zone.btnCheckIn.scaleX = pulse

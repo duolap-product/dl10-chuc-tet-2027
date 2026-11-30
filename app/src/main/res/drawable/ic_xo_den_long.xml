@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quân O: đèn lồng vàng -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M24,2.5 L24,8"
+        android:strokeColor="#B71C1C"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M16,8 L32,8 L30.5,12 L17.5,12 Z"
+        android:fillColor="#C62828" />
+    <path
+        android:pathData="M24,11 m-15,13.5 a15,13 0,1 0,30,0 a15,13 0,1 0,-30,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="22" android:centerY="21" android:gradientRadius="17">
+                <item android:color="#FFF59D" android:offset="0" />
+                <item android:color="#FFC107" android:offset="0.6" />
+                <item android:color="#E08A00" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M24,11 m-15,13.5 a15,13 0,1 0,30,0 a15,13 0,1 0,-30,0 Z"
+        android:strokeColor="#B5761A"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M24,11.5 L24,37.5 M24,11.5 C16.5,15 16.5,34 24,37.5 M24,11.5 C31.5,15 31.5,34 24,37.5"
+        android:strokeColor="#80B5761A"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M17.5,37 L30.5,37 L32,41 L16,41 Z"
+        android:fillColor="#C62828" />
+    <path
+        android:pathData="M22,41 L26,41 L27,46.5 L21,46.5 Z"
+        android:fillColor="#D32F2F" />
+</vector>

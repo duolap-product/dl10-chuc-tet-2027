@@ -1,0 +1,40 @@
+// Firestore Rules cho cờ X-O online (XoOnlineManager).
+//
+// Dán khối `match` dưới đây vào BÊN TRONG `match /databases/{database}/documents { ... }` (cùng chỗ với
+// rules Cây Điều Ước). Cần bật Authentication → Anonymous (đã bật cho Cây Điều Ước).
+
+    match /xo_rooms/{roomId} {
+      // Ai đăng nhập (ẩn danh) cũng đọc được: cần để khách tìm phòng theo mã
+      allow read: if request.auth != null;
+
+      // Tạo phòng: chủ phòng là chính mình, chưa có khách, bàn cờ trống
+      allow create: if request.auth != null
+        && roomId.matches('^[0-9]{6}$')
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.guestUid == null
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.size in [3, 12]
+        && request.resource.data.board.size() == request.resource.data.size * request.resource.data.size;
+
+      // Vào phòng: phòng đang chờ, chưa có khách, khách là chính mình, không đổi chủ phòng
+      // Trong ván: chỉ 2 người trong phòng được sửa, không ai đổi được chủ phòng / khách
+      allow update: if request.auth != null
+        && request.resource.data.hostUid == resource.data.hostUid
+        && request.resource.data.size == resource.data.size
+        && request.resource.data.board.size() == resource.data.size * resource.data.size
+        && (
+          (resource.data.status == 'waiting'
+            && resource.data.guestUid == null
+            && request.resource.data.guestUid == request.auth.uid
+            && request.auth.uid != resource.data.hostUid
+            && request.resource.data.status == 'playing')
+          ||
+          ((request.auth.uid == resource.data.hostUid || request.auth.uid == resource.data.guestUid)
+            && request.resource.data.guestUid == resource.data.guestUid)
+        );
+
+      // Chỉ chủ phòng xoá được phòng chưa có khách
+      allow delete: if request.auth != null
+        && request.auth.uid == resource.data.hostUid
+        && resource.data.status == 'waiting';
+    }

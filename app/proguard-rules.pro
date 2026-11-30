@@ -20,6 +20,7 @@
 -keep class online.duolap.tetviet.game.oanquan.** { *; }
 -keep class online.duolap.tetviet.game.dapchuot.** { *; }
 -keep class online.duolap.tetviet.game.dephi.** { *; }
+-keep class online.duolap.tetviet.game.xo.** { *; }
 
 # Room Database
 # Room tạo *_Impl bằng reflection (getDeclaredConstructor), nên phải giữ cả constructor rỗng.

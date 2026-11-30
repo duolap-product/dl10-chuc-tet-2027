@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một món trong Cửa hàng Cờ X-O (bộ quân hoặc bàn cờ) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemRoot"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/bg_dp_skin_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Xem trước: 2 quân X / O, hoặc bàn cờ mẫu -->
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="96dp">
+
+        <LinearLayout
+            android:id="@+id/layoutPieces"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivPieceX"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:importantForAccessibility="no"
+                tools:src="@drawable/ic_xo_mai" />
+
+            <ImageView
+                android:id="@+id/ivPieceO"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:importantForAccessibility="no"
+                tools:src="@drawable/ic_xo_dao" />
+        </LinearLayout>
+
+        <online.duolap.tetviet.game.xo.ui.XoBoardView
+            android:id="@+id/boardMini"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvItemName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/arimo_bold"
+        android:maxLines="1"
+        android:textColor="#7A090D"
+        android:textSize="13.5sp"
+        tools:text="Hoa Mai &amp; Hoa Đào" />
+
+    <LinearLayout
+        android:id="@+id/btnItemAction"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_wishing_cta_button"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/ivItemCoin"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="4dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_coin_gold" />
+
+        <TextView
+            android:id="@+id/tvItemAction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/arimo_bold"
+            android:textColor="#FFFDF7"
+            android:textSize="13.5sp"
+            tools:text="200" />
+    </LinearLayout>
+</LinearLayout>

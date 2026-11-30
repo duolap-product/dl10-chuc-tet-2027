@@ -3,15 +3,12 @@ package online.duolap.tetviet.data.repository
 import android.content.Context
 import android.util.Log
 import androidx.core.content.edit
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
-import com.google.android.gms.tasks.Task
-import com.google.firebase.auth.AuthResult
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +25,7 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import online.duolap.tetviet.BuildConfig
+import online.duolap.tetviet.data.auth.AnonymousAuth
 import online.duolap.tetviet.data.local.BauCuaPreferences
 import online.duolap.tetviet.data.local.WishDao
 import online.duolap.tetviet.data.local.WishEntity
@@ -69,7 +67,6 @@ class WishingTreeRepository @Inject constructor(
     )
 
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    private val auth: FirebaseAuth? by lazy { runCatching { FirebaseAuth.getInstance() }.getOrNull() }
     private val firestore: FirebaseFirestore? by lazy { runCatching { FirebaseFirestore.getInstance() }.getOrNull() }
 
     /** Mở cây và treo lá đều gọi [syncPending]: khoá để một điều ước không bị tải lên hai lần. */
@@ -78,15 +75,9 @@ class WishingTreeRepository @Inject constructor(
     /** Việc nền sống theo app (không theo màn hình): tải lên khi đăng nhập xong muộn. */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    /** Yêu cầu đăng nhập ẩn danh đang chạy: dùng chung, để không tạo nhiều tài khoản ẩn danh cho một máy. */
-    @Volatile
-    private var signInTask: Task<AuthResult>? = null
-
     init {
         // Mạng chậm (vd. IPv6 hỏng) có thể làm đăng nhập xong sau vài phút: khi đó tự tải lên lá đang chờ
-        auth?.addAuthStateListener { a ->
-            if (a.currentUser != null) appScope.launch { syncPending() }
-        }
+        AnonymousAuth.addListener { appScope.launch { syncPending() } }
     }
 
     private val _stats = MutableStateFlow<Stats?>(null)
@@ -242,22 +233,7 @@ class WishingTreeRepository @Inject constructor(
 
     // --- Đồng bộ Firestore ---------------------------------------------------------------------
 
-    /**
-     * uid ẩn danh. Hết thời gian chờ thì trả null nhưng KHÔNG huỷ yêu cầu đăng nhập: nó chạy tiếp trong nền,
-     * xong thì listener ở [init] tự tải lên các điều ước đang chờ.
-     */
-    private suspend fun ensureUid(): String? {
-        val a = auth ?: return null
-        a.currentUser?.uid?.let { return it }
-        val task = synchronized(this) {
-            signInTask?.takeIf { !it.isComplete } ?: a.signInAnonymously().also { signInTask = it }
-        }
-        return withTimeoutOrNull(SIGN_IN_TIMEOUT_MS) {
-            runCatching { task.await().user?.uid }
-                .onFailure { Log.w(TAG, "Anonymous sign-in failed", it) }
-                .getOrNull()
-        }.also { if (it == null) Log.w(TAG, "Anonymous sign-in still pending; will upload when it completes") }
-    }
+    private suspend fun ensureUid(): String? = AnonymousAuth.ensureUid(SIGN_IN_TIMEOUT_MS)
 
     /** Gọi khi mở cây: bắt đầu đăng nhập ẩn danh sớm để lúc treo lá đã có sẵn uid. */
     fun warmUp() {
