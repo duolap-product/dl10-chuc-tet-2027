@@ -1,0 +1,1094 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootHungLoc"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#26143E">
+
+    <!-- 1. Canvas Gameplay -->
+    <online.duolap.tetviet.game.hungloc.ui.HungLocGameView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/hl_game_area_desc" />
+
+    <!-- 2. HUD trong lúc chơi -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutHud"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="18dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <!-- Nút Tạm dừng (trái trên) -->
+        <FrameLayout
+            android:id="@+id/btnPause"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_dc_hud_chip"
+            android:clickable="true"
+            android:contentDescription="@string/hl_pause"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:text="||"
+                android:textColor="#FFF3C4"
+                android:textSize="16sp" />
+        </FrameLayout>
+
+        <!-- 3 Tim dưới nút Pause -->
+        <LinearLayout
+            android:id="@+id/layoutLives"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnPause">
+
+            <ImageView
+                android:id="@+id/ivHeart1"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="3dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_hl_heart" />
+
+            <ImageView
+                android:id="@+id/ivHeart2"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="3dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_hl_heart" />
+
+            <ImageView
+                android:id="@+id/ivHeart3"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_hl_heart" />
+        </LinearLayout>
+
+        <!-- Điểm chính giữa -->
+        <LinearLayout
+            android:id="@+id/boxScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dc_hud_chip"
+            android:gravity="center"
+            android:minWidth="128dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:text="@string/hl_score_label"
+                android:textColor="#FFE08A"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                tools:text="12.680" />
+        </LinearLayout>
+
+        <!-- Huy hiệu Combo xN -->
+        <TextView
+            android:id="@+id/tvComboBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_hl_combo_pill"
+            android:fontFamily="@font/lobster_regular"
+            android:includeFontPadding="false"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="4dp"
+            android:textColor="#FFF8DC"
+            android:textSize="16sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/boxScore"
+            tools:text="Combo x5"
+            tools:visibility="visible" />
+
+        <!-- Số Xu trên HUD (phải trên) -->
+        <LinearLayout
+            android:id="@+id/chipHudCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_coin_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_coin_gold" />
+
+            <TextView
+                android:id="@+id/tvHudCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:textColor="#FFF3C4"
+                android:textSize="13.5sp"
+                tools:text="327" />
+        </LinearLayout>
+
+        <!-- Trạng thái Bùa hộ mệnh đang kích hoạt (Khiên / Nam châm) -->
+        <LinearLayout
+            android:id="@+id/layoutActiveBoosts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="end"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/chipHudCoins">
+
+            <TextView
+                android:id="@+id/tvBoostShield"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dc_hud_chip"
+                android:fontFamily="@font/arimo_bold"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="@string/hl_boost_shield_active"
+                android:textColor="#81D4FA"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvBoostMagnet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_dc_hud_chip"
+                android:fontFamily="@font/arimo_bold"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:textColor="#FFE082"
+                android:textSize="11sp"
+                android:visibility="gone"
+                tools:text="🧲 8s" />
+        </LinearLayout>
+
+        <!-- Điều khiển dưới đáy: Nút Trái (<) - Gợi ý vuốt - Nút Phải (>) -->
+        <FrameLayout
+            android:id="@+id/btnMoveLeft"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_hl_control_btn"
+            android:clickable="true"
+            android:contentDescription="@string/hl_move_left"
+            android:focusable="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:text="‹"
+                android:textColor="#FFF8DC"
+                android:textSize="32sp" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvDragHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dc_hud_chip"
+            android:fontFamily="@font/arimo_bold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="@string/hl_drag_hint"
+            android:textColor="#FFF3C4"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@id/btnMoveLeft"
+            app:layout_constraintEnd_toStartOf="@id/btnMoveRight"
+            app:layout_constraintStart_toEndOf="@id/btnMoveLeft"
+            app:layout_constraintTop_toTopOf="@id/btnMoveLeft" />
+
+        <FrameLayout
+            android:id="@+id/btnMoveRight"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_hl_control_btn"
+            android:clickable="true"
+            android:contentDescription="@string/hl_move_right"
+            android:focusable="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:text="›"
+                android:textColor="#FFF8DC"
+                android:textSize="32sp" />
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 3. Màn hình chờ / Intro (Top-Right của mockup) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutStart"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_dp_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingHorizontal="18dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="20dp">
+
+        <!-- Nút Quay lại + Xu + Trợ giúp -->
+        <ImageButton
+            android:id="@+id/btnBackStart"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_dc_hud_chip"
+            android:contentDescription="@string/action_close"
+            android:padding="10dp"
+            android:src="@drawable/ic_arrow_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#FFF3C4" />
+
+        <LinearLayout
+            android:id="@+id/chipStartCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_coin_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            app:layout_constraintBottom_toBottomOf="@id/btnBackStart"
+            app:layout_constraintEnd_toStartOf="@id/btnHelp"
+            app:layout_constraintStart_toEndOf="@id/btnBackStart"
+            app:layout_constraintTop_toTopOf="@id/btnBackStart">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_coin_gold" />
+
+            <TextView
+                android:id="@+id/tvStartCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:fontFamily="@font/arimo_bold"
+                android:textColor="#FFF3C4"
+                android:textSize="14sp"
+                tools:text="327" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnHelp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_dc_hud_chip"
+            android:contentDescription="@string/hl_rules_title"
+            android:padding="10dp"
+            android:src="@drawable/ic_help_question"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#FFF3C4" />
+
+        <!-- Trung tâm màn chờ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@id/layoutStartBottomBar"
+            app:layout_constraintTop_toBottomOf="@id/btnBackStart">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lobster_regular"
+                android:includeFontPadding="false"
+                android:shadowColor="#B37A090D"
+                android:shadowDy="3"
+                android:shadowRadius="4"
+                android:text="@string/hl_title_line1"
+                android:textColor="#FFE08A"
+                android:textSize="40sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lobster_regular"
+                android:includeFontPadding="false"
+                android:shadowColor="#B37A090D"
+                android:shadowDy="3"
+                android:shadowRadius="4"
+                android:text="@string/hl_title_line2"
+                android:textColor="#FFFFFF"
+                android:textSize="44sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_dp_title_pill"
+                android:fontFamily="@font/arimo_bold"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="5dp"
+                android:text="@string/hl_tagline"
+                android:textColor="#FFF3C4"
+                android:textSize="13sp" />
+
+            <!-- Chú dê cầm giỏ Lộc trên bục -->
+            <FrameLayout
+                android:layout_width="184dp"
+                android:layout_height="170dp"
+                android:layout_marginTop="12dp">
+
+                <View
+                    android:layout_width="156dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:background="@drawable/bg_dp_podium" />
+
+                <ImageView
+                    android:id="@+id/ivStartGoat"
+                    android:layout_width="136dp"
+                    android:layout_height="128dp"
+                    android:layout_gravity="center_horizontal|top"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_dp_goat_ao_dai_run1" />
+
+                <ImageView
+                    android:id="@+id/ivStartBasket"
+                    android:layout_width="96dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center_horizontal|bottom"
+                    android:layout_marginBottom="16dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_hl_basket" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvStartBest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/arimo_bold"
+                android:shadowColor="#CC000000"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:textColor="#FFE08A"
+                android:textSize="13.5sp"
+                tools:text="Kỷ lục: 12.680 điểm" />
+
+            <!-- Hàng bật/tắt bùa hỗ trợ nếu người chơi đang sở hữu -->
+            <LinearLayout
+                android:id="@+id/layoutStartBoostToggles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/btnToggleShield"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_chip_selected"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/arimo_bold"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#2C1A00"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:text="🛡 Khiên (x2)"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/btnToggleMagnet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_chip_selected"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/arimo_bold"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#2C1A00"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:text="🧲 Nam châm (x1)"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnPlay"
+                android:layout_width="244dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_dc_btn_gold"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/arimo_bold"
+                android:gravity="center"
+                android:text="@string/hl_play_now"
+                android:textColor="#7A090D"
+                android:textSize="19sp" />
+
+        </LinearLayout>
+
+        <!-- 3 nút chức năng đáy: Bảng xếp hạng | Cửa hàng | Nhiệm vụ -->
+        <LinearLayout
+            android:id="@+id/layoutStartBottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:id="@+id/btnLeaderboardStart"
+                android:layout_width="0dp"
+                android:layout_height="76dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_hl_shortcut_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_trophy"
+                    app:tint="#FFE08A" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/arimo_bold"
+                    android:gravity="center"
+                    android:text="@string/hl_btn_leaderboard"
+                    android:textColor="#FFF8DC"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnShopStart"
+                android:layout_width="0dp"
+                android:layout_height="76dp"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_hl_shortcut_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_dp_goat_vang_run1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/arimo_bold"
+                    android:gravity="center"
+                    android:text="@string/hl_btn_shop"
+                    android:textColor="#FFF8DC"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/btnMissionsStart"
+                android:layout_width="0dp"
+                android:layout_height="76dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_hl_shortcut_card"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="6dp">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sparkle" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/arimo_bold"
+                        android:gravity="center"
+                        android:text="@string/hl_btn_missions"
+                        android:textColor="#FFF8DC"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/viewMissionsDot"
+                    android:layout_width="11dp"
+                    android:layout_height="11dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/bg_game_badge_hot"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 4. Lớp phủ Tạm dừng -->
+    <FrameLayout
+        android:id="@+id/layoutPause"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B01E0305"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="36dp"
+            android:background="@drawable/bg_dc_result_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/lobster_regular"
+                android:text="@string/hl_pause_title"
+                android:textColor="#8C1D24"
+                android:textSize="28sp" />
+
+            <TextView
+                android:id="@+id/btnResumeGame"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_dc_btn_gold"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/arimo_bold"
+                android:gravity="center"
+                android:text="@string/hl_resume"
+                android:textColor="#7A090D"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/btnRestartFromPause"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_dc_btn_red"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/arimo_bold"
+                android:gravity="center"
+                android:text="@string/hl_play_again"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/btnExitFromPause"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_checkin_btn_waiting"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/arimo_bold"
+                android:gravity="center"
+                android:text="@string/hl_exit_menu"
+                android:textColor="#7A090D"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 5. Hồi sinh bằng video (1 lần mỗi ván) -->
+    <FrameLayout
+        android:id="@+id/layoutRevive"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#C2200305"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/reviveCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="28dp"
+            android:background="@drawable/bg_dc_result_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="18dp">
+
+            <ImageView
+                android:id="@+id/ivReviveGoat"
+                android:layout_width="86dp"
+                android:layout_height="80dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_dp_goat_ao_dai_jump" />
+
+            <TextView
+                android:id="@+id/tvReviveTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/lobster_regular"
+                android:gravity="center"
+                android:textColor="#C62828"
+                android:textSize="24sp"
+                tools:text="Chơi tiếp từ 12.680 điểm?" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/arimo_regular"
+                android:gravity="center"
+                android:text="@string/hl_revive_desc"
+                android:textColor="#7A4A2C"
+                android:textSize="13.5sp" />
+
+            <LinearLayout
+                android:id="@+id/btnRevive"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_dc_btn_green"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginEnd="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_dc_video" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/arimo_bold"
+                    android:text="@string/hl_revive_cta"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnReviveSkip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/arimo_bold"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:textColor="#8D5524"
+                android:textSize="13.5sp"
+                tools:text="Bỏ qua (5)" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 6. Thẻ Kết Quả (Middle-Right của mockup) -->
+    <FrameLayout
+        android:id="@+id/layoutResult"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#C2200305"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="24dp"
+            android:background="@drawable/bg_dc_result_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dc_ribbon"
+                android:fontFamily="@font/lobster_regular"
+                android:paddingHorizontal="28dp"
+                android:paddingVertical="6dp"
+                android:text="@string/hl_result_title"
+                android:textColor="#FFF8DC"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/arimo_bold"
+                android:text="@string/hl_result_your_score"
+                android:textColor="#7A4A2C"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/tvResultScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/arimo_bold"
+                android:includeFontPadding="false"
+                android:textColor="#8C1D24"
+                android:textSize="40sp"
+                tools:text="12.680" />
+
+            <TextView
+                android:id="@+id/tvResultRecordBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_badge_gold"
+                android:fontFamily="@font/arimo_bold"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:text="@string/hl_new_record"
+                android:textColor="#7A090D"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Bảng thống kê vật phẩm -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_dc_stat_box"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="3dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_dp_gold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/arimo_regular"
+                        android:text="@string/hl_item_gold"
+                        android:textColor="#5D2A12"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvResultGold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/arimo_bold"
+                        android:textColor="#7A090D"
+                        android:textSize="14sp"
+                        tools:text="× 48" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="3dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_xo_lixi" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/arimo_regular"
+                        android:text="@string/hl_item_lixi"
+                        android:textColor="#5D2A12"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvResultLixi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/arimo_bold"
+                        android:textColor="#7A090D"
+                        android:textSize="14sp"
+                        tools:text="× 32" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="3dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_dp_banh_chung" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/arimo_regular"
+                        android:text="@string/hl_item_banh_chung"
+                        android:textColor="#5D2A12"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvResultBanhChung"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/arimo_bold"
+                        android:textColor="#7A090D"
+                        android:textSize="14sp"
+                        tools:text="× 18" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="3dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_dp_phao" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/arimo_regular"
+                        android:text="@string/hl_item_dodged_phao"
+                        android:textColor="#5D2A12"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvResultDodged"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/arimo_bold"
+                        android:textColor="#2E7D32"
+                        android:textSize="14sp"
+                        tools:text="× 5" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="5dp"
+                    android:background="#E8D8BF" />
+
+                <LinearLayout
+                    android:id="@+id/boxResultXu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_coin_gold" />
+
+                    <TextView
+                        android:id="@+id/tvResultXu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="@font/arimo_bold"
+                        android:textColor="#B86B00"
+                        android:textSize="15sp"
+                        tools:text="Thưởng: +50 Xu" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Nút Xem video nhân đôi xu -->
+            <LinearLayout
+                android:id="@+id/btnDoubleCoins"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_dc_btn_green"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ivDoubleCoinsVideo"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_dc_video" />
+
+                <TextView
+                    android:id="@+id/tvDoubleCoins"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/arimo_bold"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13.5sp"
+                    tools:text="Xem video nhân đôi xu (+50)" />
+            </LinearLayout>
+
+            <!-- Hàng nút đáy: Home | Chơi lại | Chia sẻ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnHomeResult"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_checkin_btn_waiting"
+                    android:contentDescription="@string/hl_exit_menu"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_nav_home"
+                    app:tint="#7A090D" />
+
+                <TextView
+                    android:id="@+id/btnPlayAgain"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dc_btn_gold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/arimo_bold"
+                    android:gravity="center"
+                    android:text="@string/hl_play_again"
+                    android:textColor="#7A090D"
+                    android:textSize="16sp" />
+
+                <ImageButton
+                    android:id="@+id/btnShareResult"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_checkin_btn_waiting"
+                    android:contentDescription="@string/action_share"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_share"
+                    app:tint="#7A090D" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

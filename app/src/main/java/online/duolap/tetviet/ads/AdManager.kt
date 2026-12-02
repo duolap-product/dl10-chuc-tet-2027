@@ -9,14 +9,18 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageView
 import androidx.activity.ComponentActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdLoader
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -26,6 +30,8 @@ import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.gms.ads.nativead.NativeAdOptions
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,6 +39,7 @@ import online.duolap.tetviet.BuildConfig
 import online.duolap.tetviet.R
 import online.duolap.tetviet.analytics.AppAnalytics
 import online.duolap.tetviet.data.local.VipPreferences
+import online.duolap.tetviet.databinding.LayoutNativeAdHomeBinding
 import java.lang.ref.WeakReference
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -550,6 +557,119 @@ class AdManager @Inject constructor(
         }
     }
 
+    /**
+     * Tải và gắn quảng cáo Native Advanced với layout tùy biến vào container (ẩn nếu là VIP, lỗi hoặc chưa có unit ID).
+     */
+    fun attachNativeAd(activity: ComponentActivity, container: ViewGroup, placement: AdPlacement) {
+        if (activity.isFinishing || activity.isDestroyed) return
+        if (vipPreferences.isVip.value) {
+            container.isVisible = false
+            container.removeAllViews()
+            return
+        }
+        val adUnitId = nativeAdUnitId(placement)
+        if (adUnitId.isBlank() || !ensureInitialized()) {
+            container.isVisible = false
+            return
+        }
+
+        var activeNativeAd: NativeAd? = null
+        var isDestroyed = false
+
+        val lifecycleObserver = object : DefaultLifecycleObserver {
+            override fun onResume(owner: LifecycleOwner) {
+                if (vipPreferences.isVip.value) {
+                    activeNativeAd?.destroy()
+                    activeNativeAd = null
+                    container.removeAllViews()
+                    container.isVisible = false
+                    owner.lifecycle.removeObserver(this)
+                }
+            }
+
+            override fun onDestroy(owner: LifecycleOwner) {
+                isDestroyed = true
+                activeNativeAd?.destroy()
+                activeNativeAd = null
+            }
+        }
+        activity.lifecycle.addObserver(lifecycleObserver)
+
+        val adLoader = AdLoader.Builder(activity, adUnitId)
+            .forNativeAd { nativeAd ->
+                if (isDestroyed || activity.isFinishing || activity.isDestroyed || vipPreferences.isVip.value) {
+                    nativeAd.destroy()
+                    return@forNativeAd
+                }
+                activeNativeAd?.destroy()
+                activeNativeAd = nativeAd
+
+                val adBinding = LayoutNativeAdHomeBinding.inflate(
+                    LayoutInflater.from(activity),
+                    container,
+                    false
+                )
+                bindHomeNativeAd(adBinding, nativeAd)
+                container.removeAllViews()
+                container.addView(adBinding.root)
+                container.isVisible = true
+            }
+            .withAdListener(object : AdListener() {
+                override fun onAdImpression() {
+                    logAdEvent(EVENT_AD_SHOWN, FORMAT_NATIVE, placement)
+                }
+
+                override fun onAdFailedToLoad(loadAdError: LoadAdError) {
+                    Log.w(TAG, "Native ad failed to load: ${loadAdError.message}")
+                    logLoadFailed(FORMAT_NATIVE, loadAdError)
+                    if (!isDestroyed && activeNativeAd == null) {
+                        container.isVisible = false
+                    }
+                }
+            })
+            .withNativeAdOptions(
+                NativeAdOptions.Builder()
+                    .setAdChoicesPlacement(NativeAdOptions.ADCHOICES_TOP_RIGHT)
+                    .build()
+            )
+            .build()
+
+        adLoader.loadAd(AdRequest.Builder().build())
+    }
+
+    private fun bindHomeNativeAd(adBinding: LayoutNativeAdHomeBinding, nativeAd: NativeAd) {
+        val adView = adBinding.root
+        adView.iconView = adBinding.ivAdIcon
+        adView.headlineView = adBinding.tvAdHeadline
+        adView.bodyView = adBinding.tvAdBody
+        adView.mediaView = adBinding.mediaAd
+        adView.callToActionView = adBinding.btnAdCallToAction
+        adView.adChoicesView = adBinding.adChoicesView
+
+        adBinding.tvAdHeadline.text = nativeAd.headline.orEmpty()
+
+        val bodyText = nativeAd.body
+        adBinding.tvAdBody.isVisible = !bodyText.isNullOrBlank()
+        adBinding.tvAdBody.text = bodyText.orEmpty()
+
+        val iconDrawable = nativeAd.icon?.drawable
+        adBinding.cardAdIcon.isVisible = iconDrawable != null
+        adBinding.ivAdIcon.setImageDrawable(iconDrawable)
+
+        val mediaContent = nativeAd.mediaContent
+        adBinding.mediaAd.isVisible = mediaContent != null
+        if (mediaContent != null) {
+            adBinding.mediaAd.setImageScaleType(ImageView.ScaleType.CENTER_CROP)
+            adBinding.mediaAd.mediaContent = mediaContent
+        }
+
+        val ctaText = nativeAd.callToAction
+        adBinding.btnAdCallToAction.isVisible = !ctaText.isNullOrBlank()
+        adBinding.btnAdCallToAction.text = ctaText.orEmpty()
+
+        adView.setNativeAd(nativeAd)
+    }
+
     private fun canPresentOn(activity: Activity): Boolean {
         if (activity.isFinishing || activity.isDestroyed) return false
         val lifecycleOwner = activity as? LifecycleOwner ?: return true
@@ -564,6 +684,11 @@ class AdManager @Inject constructor(
         val delay = RETRY_DELAYS_MS[attempt.coerceAtMost(RETRY_DELAYS_MS.lastIndex)]
         mainHandler.removeCallbacks(retry)
         mainHandler.postDelayed(retry, delay)
+    }
+
+    private fun nativeAdUnitId(placement: AdPlacement): String = when (placement) {
+        AdPlacement.NATIVE_HOME -> BuildConfig.ADMOB_NATIVE_HOME_ID
+        else -> ""
     }
 
     /** Mỗi vị trí banner một ad unit riêng để xem doanh thu theo từng màn hình trên AdMob. */
@@ -613,6 +738,7 @@ class AdManager @Inject constructor(
         private const val FORMAT_REWARDED = "rewarded"
         private const val FORMAT_INTERSTITIAL = "interstitial"
         private const val FORMAT_BANNER = "banner"
+        private const val FORMAT_NATIVE = "native"
         private const val FORMAT_APP_OPEN = "app_open"
     }
 }

@@ -15,6 +15,7 @@ import online.duolap.tetviet.ads.AdManager
 import online.duolap.tetviet.ads.AdPolicy
 import online.duolap.tetviet.audio.TetMusicManager
 import online.duolap.tetviet.billing.BillingManager
+import online.duolap.tetviet.data.auth.AppCheckInitializer
 import online.duolap.tetviet.data.local.AppDatabase
 import online.duolap.tetviet.data.sync.FirestoreSyncManager
 import online.duolap.tetviet.data.sync.FirestoreSyncManager.Companion.COLLECTION_CARD_COLORS
@@ -45,6 +46,7 @@ class TetVietApplication : Application(), Application.ActivityLifecycleCallbacks
     override fun onCreate() {
         super.onCreate()
 
+        AppCheckInitializer.init(this)
         AppCrashlytics.init()
         AppAnalytics.init(this)
         AppCrashlytics.log("Ứng dụng Tết Việt khởi động")

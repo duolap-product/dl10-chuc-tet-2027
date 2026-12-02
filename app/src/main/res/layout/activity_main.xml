@@ -166,6 +166,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp" />
 
+            <!-- Quảng cáo Native tùy biến (ẩn khi VIP, lỗi hoặc chưa gắn unit ID) -->
+            <FrameLayout
+                android:id="@+id/nativeAdContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone" />
+
             <!-- Row 1: Tử Vi & Tử Khởi | Lời Chúc Ý Nghĩa -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -438,8 +446,6 @@
 
             </LinearLayout>
 
-            <!-- Row 4: Khám phá Tết Việt. Thẻ Bầu Cua / Ô Ăn Quan / Đập Chuột (cardOption2/4/5) đã chuyển lên
-                 khu game ở đầu trang; giữ lại nhưng ẩn (visibility="gone"). -->
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

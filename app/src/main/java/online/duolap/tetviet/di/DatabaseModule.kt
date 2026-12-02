@@ -9,6 +9,7 @@ import dagger.hilt.components.SingletonComponent
 import online.duolap.tetviet.data.local.AppDatabase
 import online.duolap.tetviet.data.local.CardColorDao
 import online.duolap.tetviet.data.local.CardMakerDao
+import online.duolap.tetviet.data.local.SavedTetWishDao
 import online.duolap.tetviet.data.local.WishDao
 import online.duolap.tetviet.data.sync.FirestoreSyncManager
 import javax.inject.Singleton
@@ -39,6 +40,12 @@ object DatabaseModule {
     @Singleton
     fun provideWishDao(database: AppDatabase): WishDao {
         return database.wishDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideSavedTetWishDao(database: AppDatabase): SavedTetWishDao {
+        return database.savedTetWishDao()
     }
 
     @Provides

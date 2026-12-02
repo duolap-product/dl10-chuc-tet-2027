@@ -2,8 +2,6 @@ package online.duolap.tetviet.activities
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
@@ -29,7 +27,6 @@ import androidx.core.view.isVisible
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.switchmaterial.SwitchMaterial
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.lifecycle.Lifecycle
@@ -42,7 +39,7 @@ import online.duolap.tetviet.R
 import online.duolap.tetviet.adapter.CountdownPagerAdapter
 import online.duolap.tetviet.ads.AdConsentManager
 import online.duolap.tetviet.ads.AdManager
-import online.duolap.tetviet.ads.AppOpenGate
+import online.duolap.tetviet.ads.AdPlacement
 import online.duolap.tetviet.analytics.AppAnalytics
 import online.duolap.tetviet.analytics.AppCrashlytics
 import online.duolap.tetviet.billing.BillingManager
@@ -182,14 +179,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private var homeNativeAdRequested = false
+
     private fun initAdsWithConsent() {
         if (vipPreferences.isVip.value) return
         adConsentManager.gatherConsent(this) { canRequestAds ->
-            if (canRequestAds) adManager.initialize()
+            if (canRequestAds) {
+                adManager.initialize()
+                attachHomeNativeAdIfNeeded()
+            }
         }
         if (adConsentManager.canRequestAds) {
             adManager.initialize()
+            attachHomeNativeAdIfNeeded()
         }
+    }
+
+    private fun attachHomeNativeAdIfNeeded() {
+        if (homeNativeAdRequested || vipPreferences.isVip.value) return
+        homeNativeAdRequested = true
+        adManager.attachNativeAd(this, binding.nativeAdContainer, AdPlacement.NATIVE_HOME)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -448,7 +457,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.cardWishes.setSafeOnClickListener {
             AppAnalytics.logFeatureClick("loi_chuc")
-            showLoiChucDialog()
+            TetWishesActivity.start(this)
         }
 
         binding.cardCustoms.setSafeOnClickListener {
@@ -509,58 +518,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    // Dialog 2: Lời Chúc Ý Nghĩa
-    @SuppressLint("InflateParams")
-    private fun showLoiChucDialog() {
-        val dialog = BottomSheetDialog(this)
-        val view = layoutInflater.inflate(R.layout.dialog_wishes, null)
-        dialog.setContentView(view)
-
-        view.findViewById<ImageView>(R.id.btnCloseWishes).setOnClickListener {
-            dialog.dismiss()
-        }
-
-        val tvWish1 = view.findViewById<TextView>(R.id.tvWishContent1)
-        val tvWish2 = view.findViewById<TextView>(R.id.tvWishContent2)
-
-        view.findViewById<MaterialButton>(R.id.btnCopyWish1).setOnClickListener {
-            copyTextToClipboard(getString(R.string.wishes_share_subject), tvWish1.text.toString())
-        }
-
-        view.findViewById<MaterialButton>(R.id.btnShareWish1).setOnClickListener {
-            shareText(tvWish1.text.toString())
-        }
-
-        view.findViewById<MaterialButton>(R.id.btnCopyWish2).setOnClickListener {
-            copyTextToClipboard(getString(R.string.wishes_share_subject), tvWish2.text.toString())
-        }
-
-        view.findViewById<MaterialButton>(R.id.btnShareWish2).setOnClickListener {
-            shareText(tvWish2.text.toString())
-        }
-
-        dialog.show()
-    }
-
-    private fun copyTextToClipboard(label: String, text: String) {
-        val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText(label, text)
-        clipboard.setPrimaryClip(clip)
-        Toast.makeText(this, getString(R.string.msg_wish_copied), Toast.LENGTH_SHORT).show()
-    }
-
-    private fun shareText(text: String) {
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.wishes_share_subject))
-            putExtra(Intent.EXTRA_TEXT, text)
-        }
-        // Người dùng rời app có chủ đích (chia sẻ): không hiện App Open khi quay lại
-        AppOpenGate.skipNextForeground()
-        startActivity(Intent.createChooser(intent, getString(R.string.wishes_share_chooser)))
-    }
-
-    // Dialog 3: Cài Đặt Ứng Dụng
+    // Dialog 2: Cài Đặt Ứng Dụng
     @SuppressLint("InflateParams")
     private fun showSettingsDialog() {
         AppAnalytics.logFeatureClick("open_settings")

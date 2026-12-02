@@ -16,6 +16,7 @@ val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
 val admobTestRewardedId = "ca-app-pub-3940256099942544/5224354917"
 val admobTestInterstitialId = "ca-app-pub-3940256099942544/1033173712"
 val admobTestBannerId = "ca-app-pub-3940256099942544/9214589741"
+val admobTestNativeId = "ca-app-pub-3940256099942544/2247696110"
 val admobTestAppOpenId = "ca-app-pub-3940256099942544/9257395921"
 val admobTestPublisher = "ca-app-pub-3940256099942544"
 
@@ -47,8 +48,8 @@ android {
         applicationId = "online.duolap.tetviet"
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.0.11"
+        versionCode = 12
+        versionName = "1.0.12"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -59,6 +60,7 @@ android {
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobTestInterstitialId\"")
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobTestBannerId\"")
         admobBannerPlacementKeys.forEach { buildConfigField("String", it, "\"$admobTestBannerId\"") }
+        buildConfigField("String", "ADMOB_NATIVE_HOME_ID", "\"$admobTestNativeId\"")
         buildConfigField("String", "ADMOB_APP_OPEN_ID", "\"$admobTestAppOpenId\"")
 
         buildConfigField("boolean", "IAP_ENABLED", "true")
@@ -92,6 +94,7 @@ android {
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admobProperty("ADMOB_INTERSTITIAL_ID")}\"")
             buildConfigField("String", "ADMOB_BANNER_ID", "\"${admobProperty("ADMOB_BANNER_ID")}\"")
             admobBannerPlacementKeys.forEach { buildConfigField("String", it, "\"${admobBannerId(it)}\"") }
+            buildConfigField("String", "ADMOB_NATIVE_HOME_ID", "\"${admobProperty("ADMOB_NATIVE_HOME_ID")}\"")
             buildConfigField("String", "ADMOB_APP_OPEN_ID", "\"${admobProperty("ADMOB_APP_OPEN_ID")}\"")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -135,12 +138,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    // Firebase (Analytics, Crashlytics, Firestore, Auth ẩn danh cho Cây Điều Ước)
+    // Firebase (Analytics, Crashlytics, Firestore, Auth ẩn danh, AI Logic, Remote Config, App Check)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.ai)
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.appcheck.playintegrity)
+    debugImplementation(libs.firebase.appcheck.debug)
 
     // Room Database
     implementation(libs.androidx.room.runtime)

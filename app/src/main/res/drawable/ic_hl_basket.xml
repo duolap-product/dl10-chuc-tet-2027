@@ -1,0 +1,67 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="72dp"
+    android:height="42dp"
+    android:viewportWidth="72"
+    android:viewportHeight="42">
+    <!-- Thân giỏ đan tre vàng -->
+    <path android:pathData="M6,10 L66,10 L57,37 Q55,40 36,40 Q17,40 15,37 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="36"
+                android:endY="40"
+                android:startX="36"
+                android:startY="10"
+                android:type="linear">
+                <item
+                    android:color="#FFD57E"
+                    android:offset="0" />
+                <item
+                    android:color="#E09A3E"
+                    android:offset="0.55" />
+                <item
+                    android:color="#A8651C"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Viền thân giỏ -->
+    <path
+        android:pathData="M6,10 L66,10 L57,37 Q55,40 36,40 Q17,40 15,37 Z"
+        android:strokeColor="#6E3B0B"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- Vành miệng giỏ -->
+    <path
+        android:fillColor="#FFE5A3"
+        android:pathData="M4,6 Q36,2 68,6 Q70,8.5 68,12 Q36,15 4,12 Q2,8.5 4,6 Z"
+        android:strokeColor="#6E3B0B"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.4" />
+    <!-- Sọc đan ngang & dọc -->
+    <path
+        android:pathData="M10,19 Q36,22 62,19 M12.5,27 Q36,30 59.5,27 M15,34 Q36,36.5 57,34"
+        android:strokeColor="#8F5114"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.1" />
+    <path
+        android:pathData="M18,12 L21,38 M54,12 L51,38"
+        android:strokeColor="#8F5114"
+        android:strokeLineCap="round"
+        android:strokeWidth="1" />
+    <!-- Hình thoi đỏ chữ Lộc giữa giỏ -->
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M36,16 L47,26 L36,36 L25,26 Z"
+        android:strokeColor="#FFD54F"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.3" />
+    <!-- Nét chữ Lộc cách điệu vàng -->
+    <path
+        android:pathData="M34,21 L34,30 L39,30 M32,24 L37,24"
+        android:strokeColor="#FFE885"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+</vector>

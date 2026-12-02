@@ -7,12 +7,17 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [CardMakerEntity::class, CardColorEntity::class, WishEntity::class], version = 6, exportSchema = false)
+@Database(
+    entities = [CardMakerEntity::class, CardColorEntity::class, WishEntity::class, SavedTetWishEntity::class],
+    version = 7,
+    exportSchema = false
+)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun cardMakerDao(): CardMakerDao
     abstract fun cardColorDao(): CardColorDao
     abstract fun wishDao(): WishDao
+    abstract fun savedTetWishDao(): SavedTetWishDao
 
     companion object {
         private const val DATABASE_NAME = "tet_viet_local.db"
@@ -33,6 +38,27 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * 6 → 7: Thêm bảng lưu lời chúc yêu thích & lời chúc AI đã lưu (`saved_tet_wishes`).
+         */
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS saved_tet_wishes (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        content TEXT NOT NULL,
+                        categoryId TEXT NOT NULL,
+                        recipientLabel TEXT NOT NULL,
+                        toneLabel TEXT NOT NULL,
+                        isAiGenerated INTEGER NOT NULL DEFAULT 0,
+                        createdAt INTEGER NOT NULL DEFAULT 0
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         @Volatile
         private var instance: AppDatabase? = null
 
@@ -42,7 +68,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     DATABASE_NAME
-                ).addMigrations(MIGRATION_5_6)
+                ).addMigrations(MIGRATION_5_6, MIGRATION_6_7)
                     .fallbackToDestructiveMigration()
                     .build().also {
                     instance = it

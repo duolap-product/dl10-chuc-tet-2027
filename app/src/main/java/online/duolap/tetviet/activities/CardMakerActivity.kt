@@ -3,6 +3,7 @@ package online.duolap.tetviet.activities
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
@@ -62,7 +63,18 @@ import online.duolap.tetviet.ads.AppOpenGate
 import online.duolap.tetviet.ads.UnlockVipFeatureDialog
 import online.duolap.tetviet.analytics.AppAnalytics
 import online.duolap.tetviet.analytics.AppCrashlytics
+import online.duolap.tetviet.data.local.BauCuaPreferences
 import online.duolap.tetviet.data.local.VipPreferences
+import online.duolap.tetviet.data.wishes.AiQuotaStatus
+import online.duolap.tetviet.data.wishes.AiWishGeneratorService
+import online.duolap.tetviet.data.wishes.AiWishQuotaLogic
+import online.duolap.tetviet.data.wishes.AiWishQuotaManager
+import online.duolap.tetviet.data.wishes.AiWishRecipient
+import online.duolap.tetviet.data.wishes.AiWishRequest
+import online.duolap.tetviet.data.wishes.AiWishResult
+import online.duolap.tetviet.data.wishes.AiWishTone
+import online.duolap.tetviet.data.wishes.AiWishTopic
+import online.duolap.tetviet.data.wishes.AiWishUiMessages
 import online.duolap.tetviet.data.model.CardBackground
 import online.duolap.tetviet.data.model.CardBackgroundManager
 import online.duolap.tetviet.data.model.CardColorManager
@@ -99,6 +111,15 @@ class CardMakerActivity : AppCompatActivity() {
     @Inject
     lateinit var adManager: AdManager
 
+    @Inject
+    lateinit var aiGenerator: AiWishGeneratorService
+
+    @Inject
+    lateinit var quotaManager: AiWishQuotaManager
+
+    @Inject
+    lateinit var coinPrefs: BauCuaPreferences
+
     private lateinit var binding: ActivityCardMakerBinding
     private lateinit var redBoundsDrawable: RedBoundsDrawable
     private lateinit var transformHelper: WishTransformHelper
@@ -130,8 +151,23 @@ class CardMakerActivity : AppCompatActivity() {
         AppCrashlytics.log("Vào màn hình Tạo Thiệp Tết")
 
         setupViews()
+        applyInitialWishFromIntent()
         setupWishTextTransform()
         setupObservers()
+    }
+
+    private fun applyInitialWishFromIntent() {
+        val initialWish = intent?.getStringExtra(EXTRA_INITIAL_WISH)?.trim().orEmpty()
+        if (initialWish.isNotEmpty()) {
+            binding.tvWish.text = initialWish
+            if (initialWish.length > 90) {
+                val density = resources.displayMetrics.density
+                val lp = binding.tvWish.layoutParams
+                lp.width = (256f * density).toInt()
+                lp.height = (145f * density).toInt()
+                binding.tvWish.layoutParams = lp
+            }
+        }
     }
 
     private fun setupObservers() {
@@ -554,10 +590,12 @@ class CardMakerActivity : AppCompatActivity() {
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.behavior.skipCollapsed = true
 
+        val placeholderText = getString(R.string.card_maker_placeholder_wish)
         val currentText = binding.tvWish.text.toString()
-        sheetBinding.etWishContent.setText(currentText)
+        val editableInitial = if (currentText == placeholderText) "" else currentText
+        sheetBinding.etWishContent.setText(editableInitial)
         sheetBinding.etWishContent.setSelection(sheetBinding.etWishContent.text.length)
-        sheetBinding.btnClearWishContent.isVisible = currentText.isNotEmpty()
+        sheetBinding.btnClearWishContent.isVisible = editableInitial.isNotEmpty()
 
         sheetBinding.etWishContent.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -592,6 +630,7 @@ class CardMakerActivity : AppCompatActivity() {
             }
         }
 
+        setupCardAiAssistant(sheetBinding)
         setupColorPalette(sheetBinding)
         setupGravityControls(sheetBinding)
         setupFontControls(sheetBinding)
@@ -602,6 +641,222 @@ class CardMakerActivity : AppCompatActivity() {
         }
 
         dialog.show()
+    }
+
+    private fun setupCardAiAssistant(sheetBinding: DialogEditWishBottomSheetBinding) {
+        val recipients = listOf(
+            AiWishRecipient.PARENTS,
+            AiWishRecipient.LOVER,
+            AiWishRecipient.FRIEND,
+            AiWishRecipient.BOSS,
+            AiWishRecipient.TEACHER,
+            AiWishRecipient.CHILD
+        )
+        var selectedRecipient = recipients.first()
+        var isGenerating = false
+
+        val density = resources.displayMetrics.density
+        val recipientChips = LinkedHashMap<AiWishRecipient, TextView>()
+        sheetBinding.chipGroupCardAiRecipients.removeAllViews()
+        recipients.forEach { rec ->
+            val chip = TextView(this).apply {
+                text = getString(rec.labelRes)
+                textSize = 12f
+                includeFontPadding = false
+                isClickable = true
+                isFocusable = true
+                setPadding(
+                    (11 * density).toInt(),
+                    (6 * density).toInt(),
+                    (11 * density).toInt(),
+                    (6 * density).toInt()
+                )
+            }
+            chip.setOnClickListener {
+                selectedRecipient = rec
+                recipientChips.forEach { (r, view) ->
+                    val active = r == selectedRecipient
+                    view.setBackgroundResource(if (active) R.drawable.bg_chip_selected else R.drawable.bg_chip_unselected)
+                    view.setTextColor(if (active) 0xFF2C1A00.toInt() else 0xFF5E5246.toInt())
+                }
+            }
+            recipientChips[rec] = chip
+            sheetBinding.chipGroupCardAiRecipients.addView(chip)
+        }
+        recipientChips.forEach { (r, view) ->
+            val active = r == selectedRecipient
+            view.setBackgroundResource(if (active) R.drawable.bg_chip_selected else R.drawable.bg_chip_unselected)
+            view.setTextColor(if (active) 0xFF2C1A00.toInt() else 0xFF5E5246.toInt())
+        }
+
+        fun updateQuotaUI(status: AiQuotaStatus) {
+            if (status.isVip) {
+                sheetBinding.tvCardAiQuota.text = getString(R.string.card_maker_ai_quota_vip)
+                sheetBinding.layoutCardAiUnlockRow.isVisible = false
+            } else {
+                sheetBinding.tvCardAiQuota.text =
+                    getString(R.string.card_maker_ai_quota_inline, status.totalRemaining)
+                sheetBinding.layoutCardAiUnlockRow.isVisible = !status.canGenerate
+            }
+        }
+
+        updateQuotaUI(quotaManager.refresh())
+
+        sheetBinding.btnCardAiWatchAd.text =
+            getString(R.string.wishes_ai_btn_watch_ad, AiWishQuotaLogic.AD_REWARD_EXTRA_TURNS)
+        sheetBinding.btnCardAiUseCoins.text = getString(
+            R.string.wishes_ai_btn_use_coins,
+            AiWishQuotaLogic.COINS_COST_EXTRA_TURN,
+            AiWishQuotaLogic.COINS_REWARD_EXTRA_TURNS
+        )
+
+        sheetBinding.btnToggleCardAi.setOnClickListener {
+            sheetBinding.layoutCardAiPanel.isVisible = !sheetBinding.layoutCardAiPanel.isVisible
+            if (sheetBinding.layoutCardAiPanel.isVisible) {
+                AppAnalytics.logFeatureClick("card_maker_open_ai_assist")
+                updateQuotaUI(quotaManager.refresh())
+            }
+        }
+
+        fun triggerGeneration() {
+            if (isGenerating) return
+            if (!quotaManager.canGenerate()) {
+                updateQuotaUI(quotaManager.refresh())
+                sheetBinding.tvCardAiError.text = getString(R.string.wishes_ai_quota_empty)
+                sheetBinding.tvCardAiError.isVisible = true
+                return
+            }
+
+            val isEnglish = Locale.getDefault().language.equals("en", ignoreCase = true)
+            val request = AiWishRequest(
+                recipientLabel = getString(selectedRecipient.labelRes),
+                recipientPrompt = if (isEnglish) selectedRecipient.promptEn else selectedRecipient.promptVi,
+                tone = AiWishTone.SHORT_CARD,
+                topics = setOf(AiWishTopic.HEALTH, AiWishTopic.WEALTH),
+                customContext = sheetBinding.etCardAiNote.text?.toString()?.trim().orEmpty(),
+                forCardMaker = true,
+                isEnglish = isEnglish
+            )
+
+            isGenerating = true
+            sheetBinding.btnGenerateCardAi.isEnabled = false
+            sheetBinding.btnGenerateCardAi.alpha = 0.6f
+            sheetBinding.layoutCardAiLoading.isVisible = true
+            sheetBinding.tvCardAiError.isVisible = false
+
+            lifecycleScope.launch {
+                val result = aiGenerator.generateWishes(request)
+                isGenerating = false
+                sheetBinding.btnGenerateCardAi.isEnabled = true
+                sheetBinding.btnGenerateCardAi.alpha = 1f
+                sheetBinding.layoutCardAiLoading.isVisible = false
+                updateQuotaUI(quotaManager.refresh())
+
+                when (result) {
+                    is AiWishResult.Success -> {
+                        sheetBinding.layoutCardAiResults.removeAllViews()
+                        sheetBinding.layoutCardAiResults.isVisible = true
+                        result.wishes.forEach { generated ->
+                            val optionView = TextView(this@CardMakerActivity).apply {
+                                text = generated.content
+                                textSize = 13f
+                                setTextColor(0xFF3D2818.toInt())
+                                setBackgroundResource(R.drawable.bg_wish_action_tonal)
+                                setPadding(
+                                    (12 * density).toInt(),
+                                    (10 * density).toInt(),
+                                    (12 * density).toInt(),
+                                    (10 * density).toInt()
+                                )
+                                layoutParams = android.widget.LinearLayout.LayoutParams(
+                                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+                                ).apply {
+                                    bottomMargin = (6 * density).toInt()
+                                }
+                                isClickable = true
+                                isFocusable = true
+                            }
+                            optionView.setOnClickListener {
+                                sheetBinding.etWishContent.setText(generated.content)
+                                binding.tvWish.text = generated.content
+                                sheetBinding.etWishContent.setSelection(generated.content.length)
+                                AppAnalytics.logFeatureClick("card_maker_apply_ai_wish")
+                            }
+                            sheetBinding.layoutCardAiResults.addView(optionView)
+                        }
+                    }
+                    is AiWishResult.InvalidInput -> {
+                        sheetBinding.tvCardAiError.text =
+                            AiWishUiMessages.messageFor(this@CardMakerActivity, result.reason)
+                        sheetBinding.tvCardAiError.isVisible = sheetBinding.tvCardAiError.text.isNotEmpty()
+                    }
+                    is AiWishResult.Error -> {
+                        sheetBinding.tvCardAiError.text =
+                            AiWishUiMessages.messageFor(this@CardMakerActivity, result.type)
+                        sheetBinding.tvCardAiError.isVisible = true
+                    }
+                }
+            }
+        }
+
+        sheetBinding.btnGenerateCardAi.setSafeOnClickListener(hasAnim = true) {
+            triggerGeneration()
+        }
+
+        sheetBinding.btnCardAiWatchAd.setSafeOnClickListener(hasAnim = true) {
+            Toast.makeText(this, getString(R.string.msg_ad_loading_short), Toast.LENGTH_SHORT).show()
+            var earned = false
+            adManager.showRewardedAd(
+                activity = this,
+                placement = AdPlacement.AI_WISH_EXTRA,
+                onUserEarnedReward = {
+                    earned = true
+                    updateQuotaUI(quotaManager.grantExtraTurnsFromAd())
+                    Toast.makeText(
+                        this,
+                        getString(R.string.wishes_ai_ad_reward_success, AiWishQuotaLogic.AD_REWARD_EXTRA_TURNS),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                },
+                onDismissed = {
+                    if (earned) {
+                        sheetBinding.tvCardAiError.isVisible = false
+                        triggerGeneration()
+                    }
+                },
+                onError = { errMsg ->
+                    Toast.makeText(this, errMsg, Toast.LENGTH_SHORT).show()
+                }
+            )
+        }
+
+        sheetBinding.btnCardAiUseCoins.setSafeOnClickListener(hasAnim = true) {
+            if (quotaManager.unlockExtraTurnWithCoins()) {
+                updateQuotaUI(quotaManager.refresh())
+                sheetBinding.tvCardAiError.isVisible = false
+                Toast.makeText(
+                    this,
+                    getString(
+                        R.string.wishes_ai_coins_reward_success,
+                        AiWishQuotaLogic.COINS_COST_EXTRA_TURN,
+                        AiWishQuotaLogic.COINS_REWARD_EXTRA_TURNS
+                    ),
+                    Toast.LENGTH_SHORT
+                ).show()
+                triggerGeneration()
+            } else {
+                Toast.makeText(
+                    this,
+                    getString(
+                        R.string.wishes_ai_not_enough_coins,
+                        AiWishQuotaLogic.COINS_COST_EXTRA_TURN,
+                        coinPrefs.getCoins()
+                    ),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
     }
 
     private fun setupColorPalette(sheetBinding: DialogEditWishBottomSheetBinding) {
@@ -1002,6 +1257,19 @@ class CardMakerActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+        }
+    }
+
+    companion object {
+        const val EXTRA_INITIAL_WISH = "extra_initial_wish"
+
+        fun start(context: Context, initialWish: String? = null) {
+            val intent = Intent(context, CardMakerActivity::class.java).apply {
+                if (!initialWish.isNullOrBlank()) {
+                    putExtra(EXTRA_INITIAL_WISH, initialWish)
+                }
+            }
+            context.startActivity(intent)
         }
     }
 }

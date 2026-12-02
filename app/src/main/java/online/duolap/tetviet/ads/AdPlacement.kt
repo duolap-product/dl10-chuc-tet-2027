@@ -18,6 +18,9 @@ enum class AdPlacement(val key: String) {
     WISHING_EXTRA_WISH("wishing_extra_wish"),
     XO_DOUBLE_COINS("xo_double_coins"),
     DE_PHI_DOUBLE_COINS("de_phi_double_coins"),
+    AI_WISH_EXTRA("ai_wish_extra"),
+    HUNG_LOC_REVIVE("hung_loc_revive"),
+    HUNG_LOC_DOUBLE_COINS("hung_loc_double_coins"),
 
     // Interstitial
     CARD_SAVED("card_saved"),
@@ -27,11 +30,15 @@ enum class AdPlacement(val key: String) {
     WISHING_LANTERN_BREAK("wishing_lantern_break"),
     DE_PHI_BREAK("de_phi_break"),
     XO_BREAK("xo_break"),
+    HUNG_LOC_BREAK("hung_loc_break"),
 
     // Banner (chỉ đặt ở màn hình đọc/lướt nội dung, không đặt ở game hay màn hình thao tác nhiều)
     BANNER_TET_CUSTOMS("banner_tet_customs"),
     BANNER_TET_PHOTOS("banner_tet_photos"),
     BANNER_MUSIC_SELECTION("banner_music_selection"),
+
+    // Native (hiển thị tự nhiên trong luồng nội dung Home)
+    NATIVE_HOME("native_home"),
 
     // App Open (khi người dùng quay lại app từ nền)
     APP_OPEN_RESUME("app_open_resume")

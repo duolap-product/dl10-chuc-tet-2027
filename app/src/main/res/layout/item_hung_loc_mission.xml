@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_dp_skin_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvMissionTypeBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag_category"
+                android:fontFamily="@font/arimo_bold"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="2dp"
+                android:textColor="#7A090D"
+                android:textSize="11sp"
+                tools:text="Hằng ngày" />
+
+            <TextView
+                android:id="@+id/tvMissionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="@font/arimo_bold"
+                android:textColor="#5D2A12"
+                android:textSize="13.5sp"
+                tools:text="Săn Bao Lì Xì" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMissionDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/arimo_regular"
+            android:textColor="#8D5524"
+            android:textSize="12sp"
+            tools:text="Hứng đủ 15 bao lì xì trong ngày (10/15)" />
+
+        <ProgressBar
+            android:id="@+id/pbMissionProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="6dp"
+            android:max="100"
+            android:progress="60"
+            android:progressDrawable="@drawable/widget_progress_lixi" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnClaimMission"
+        android:layout_width="90dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_wishing_cta_button"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/arimo_bold"
+        android:gravity="center"
+        android:textColor="#FFFDF7"
+        android:textSize="12sp"
+        tools:text="Nhận +25 xu" />
+
+</LinearLayout>

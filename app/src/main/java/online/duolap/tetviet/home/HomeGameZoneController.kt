@@ -23,6 +23,7 @@ import online.duolap.tetviet.databinding.ItemHomeGameCardBinding
 import online.duolap.tetviet.databinding.LayoutHomeGameZoneBinding
 import online.duolap.tetviet.game.dapchuot.ui.DapChuotActivity
 import online.duolap.tetviet.game.dephi.ui.DePhiActivity
+import online.duolap.tetviet.game.hungloc.ui.HungLocActivity
 import online.duolap.tetviet.game.xo.ui.XoActivity
 import online.duolap.tetviet.game.oanquan.ui.OAnQuanActivity
 import online.duolap.tetviet.views.CoinFlyAnimator
@@ -69,6 +70,11 @@ class HomeGameZoneController(
         bindGame(zone.gameDapChuot, R.drawable.bg_dc_home_card, R.string.feature_dap_chuot,
             R.string.game_zone_badge_new, R.drawable.bg_game_badge_gold, "dap_chuot") { DapChuotActivity.start(activity) }
 
+        zone.cardHungLoc.setSafeOnClickListener {
+            AppAnalytics.logFeatureClick("hung_loc")
+            AppAnalytics.logFeatureClick("game_zone_hung_loc")
+            HungLocActivity.start(activity)
+        }
         zone.cardDePhi.setSafeOnClickListener {
             AppAnalytics.logFeatureClick("de_phi")
             AppAnalytics.logFeatureClick("game_zone_de_phi")
@@ -114,6 +120,8 @@ class HomeGameZoneController(
         zone.ivDePhiGoat.translationY = 0f
         zone.ivXoArt.rotation = -6f
         zone.ivDePhiGold.translationY = 0f
+        zone.ivHungLocGold.translationY = 0f
+        zone.ivHungLocBasket.translationY = 0f
     }
 
     /** Gọi mỗi giây (cùng nhịp đồng hồ đếm ngược Tết) để cập nhật "Quay lại sau hh:mm:ss". */
@@ -229,6 +237,8 @@ class HomeGameZoneController(
         zone.ivDePhiGoat.translationY = (-7 * density * kotlin.math.abs(sin(f * 4 * PI))).toFloat()
         zone.ivXoArt.rotation = (-6 + 4 * sin(f * 2 * PI + 0.8)).toFloat()
         zone.ivDePhiGold.translationY = (3 * density * sin(f * 2 * PI + 1)).toFloat()
+        zone.ivHungLocGold.translationY = (4 * density * sin(f * 3 * PI)).toFloat()
+        zone.ivHungLocBasket.translationY = (-2 * density * kotlin.math.abs(sin(f * 2 * PI))).toFloat()
         val pulse = if (available) (1 + 0.035 * sin(f * 6 * PI)).toFloat() else 1f
         zone.btnCheckIn.scaleX = pulse
         zone.btnCheckIn.scaleY = pulse

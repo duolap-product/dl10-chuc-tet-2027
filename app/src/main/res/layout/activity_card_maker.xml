@@ -302,7 +302,7 @@
                 android:textColor="#6B0509"
                 android:textSize="22sp"
                 app:autoSizeMaxTextSize="36sp"
-                app:autoSizeMinTextSize="14sp"
+                app:autoSizeMinTextSize="11sp"
                 app:autoSizeStepGranularity="1sp"
                 app:autoSizeTextType="uniform" />
 

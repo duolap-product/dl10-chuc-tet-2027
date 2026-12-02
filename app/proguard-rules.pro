@@ -16,11 +16,13 @@
 -keep class online.duolap.tetviet.data.model.** { *; }
 -keep class online.duolap.tetviet.data.local.** { *; }
 -keep class online.duolap.tetviet.data.sync.** { *; }
+-keep class online.duolap.tetviet.data.wishes.** { *; }
 -keep class online.duolap.tetviet.audio.TetSongRepository { *; }
 -keep class online.duolap.tetviet.game.oanquan.** { *; }
 -keep class online.duolap.tetviet.game.dapchuot.** { *; }
 -keep class online.duolap.tetviet.game.dephi.** { *; }
 -keep class online.duolap.tetviet.game.xo.** { *; }
+-keep class online.duolap.tetviet.game.hungloc.** { *; }
 
 # Room Database
 # Room tạo *_Impl bằng reflection (getDeclaredConstructor), nên phải giữ cả constructor rỗng.

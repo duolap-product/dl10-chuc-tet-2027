@@ -1,0 +1,28 @@
+// Firestore Rules cho Bảng xếp hạng "Hứng Lộc Đón Xuân" (HungLocLeaderboardManager).
+//
+// Cách dùng: dán khối `match` dưới đây vào BÊN TRONG `match /databases/{database}/documents { ... }`.
+// Cần tạo 2 Composite Index trên collection `hung_loc_leaderboard`:
+//   1) dailyDayKey (Ascending), dailyScore (Descending)
+//   2) weeklyKey (Ascending), weeklyScore (Descending)
+
+    match /hung_loc_leaderboard/{uid} {
+      allow read: if true;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 24
+        && request.resource.data.skinId is string
+        && request.resource.data.bestScore is int
+        && request.resource.data.bestScore >= 0
+        && request.resource.data.dailyScore is int
+        && request.resource.data.dailyScore >= 0
+        && request.resource.data.weeklyScore is int
+        && request.resource.data.weeklyScore >= 0
+        && request.resource.data.dailyDayKey is int
+        && request.resource.data.weeklyKey is int;
+
+      allow delete: if false;
+    }

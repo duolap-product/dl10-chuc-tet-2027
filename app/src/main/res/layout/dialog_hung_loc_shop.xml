@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_wishing_modal"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="18dp"
+    android:paddingBottom="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/lobster_regular"
+            android:includeFontPadding="false"
+            android:text="@string/hl_shop_title"
+            android:textColor="#8C1D24"
+            android:textSize="25sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_checkin_btn_waiting"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_coin_gold" />
+
+            <TextView
+                android:id="@+id/tvShopCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/arimo_bold"
+                android:textColor="#7A090D"
+                android:textSize="14sp"
+                tools:text="327" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Mục 1: Bùa Hộ Mệnh Đầu Ván -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/arimo_bold"
+                android:text="@string/hl_shop_powerups"
+                android:textColor="#7A090D"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Khiên Tránh Pháo -->
+                <LinearLayout
+                    android:id="@+id/cardBuyShield"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dp_skin_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_hl_shield" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/arimo_bold"
+                        android:gravity="center"
+                        android:text="@string/hl_powerup_shield"
+                        android:textColor="#5D2A12"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvShieldStock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/arimo_regular"
+                        android:textColor="#8D5524"
+                        android:textSize="11.5sp"
+                        tools:text="Đang có: 1/5" />
+
+                    <TextView
+                        android:id="@+id/btnBuyShield"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_wishing_cta_button"
+                        android:fontFamily="@font/arimo_bold"
+                        android:gravity="center"
+                        android:textColor="#FFFDF7"
+                        android:textSize="12sp"
+                        tools:text="25 xu" />
+                </LinearLayout>
+
+                <!-- Nam Châm Hút Lộc -->
+                <LinearLayout
+                    android:id="@+id/cardBuyMagnet"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dp_skin_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_hl_magnet" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/arimo_bold"
+                        android:gravity="center"
+                        android:text="@string/hl_powerup_magnet"
+                        android:textColor="#5D2A12"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvMagnetStock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/arimo_regular"
+                        android:textColor="#8D5524"
+                        android:textSize="11.5sp"
+                        tools:text="Đang có: 0/5" />
+
+                    <TextView
+                        android:id="@+id/btnBuyMagnet"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_wishing_cta_button"
+                        android:fontFamily="@font/arimo_bold"
+                        android:gravity="center"
+                        android:textColor="#FFFDF7"
+                        android:textSize="12sp"
+                        tools:text="30 xu" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Mục 2: Trang phục Dê -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/arimo_bold"
+                android:text="@string/hl_shop_skins"
+                android:textColor="#7A090D"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutSkinGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

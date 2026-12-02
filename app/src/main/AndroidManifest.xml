@@ -63,6 +63,13 @@
             tools:ignore="LockedOrientationActivity" />
 
         <activity
+            android:name=".activities.TetWishesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="LockedOrientationActivity" />
+
+        <activity
             android:name=".activities.CardMakerActivity"
             android:exported="true"
             android:screenOrientation="portrait"
@@ -101,6 +108,12 @@
 
         <activity
             android:name=".game.dephi.ui.DePhiActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
+
+        <activity
+            android:name=".game.hungloc.ui.HungLocActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />

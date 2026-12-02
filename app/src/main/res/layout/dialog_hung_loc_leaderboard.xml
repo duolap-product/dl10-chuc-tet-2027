@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_wishing_modal"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="18dp"
+    android:paddingBottom="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_trophy" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/lobster_regular"
+            android:includeFontPadding="false"
+            android:text="@string/hl_leaderboard_title"
+            android:textColor="#8C1D24"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/btnEditNickname"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_checkin_btn_waiting"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/arimo_bold"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="@string/hl_lb_edit_name"
+            android:textColor="#7A090D"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 3 Tabs: Hôm nay | Tuần này | Tất cả -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_wishes_tab_container"
+        android:orientation="horizontal"
+        android:padding="3dp">
+
+        <TextView
+            android:id="@+id/tabLbToday"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_wishes_tab_selected"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/arimo_bold"
+            android:gravity="center"
+            android:text="@string/hl_lb_today"
+            android:textColor="#FFF7E2"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/tabLbWeekly"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/arimo_bold"
+            android:gravity="center"
+            android:text="@string/hl_lb_weekly"
+            android:textColor="#6B4423"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/tabLbAllTime"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/arimo_bold"
+            android:gravity="center"
+            android:text="@string/hl_lb_all_time"
+            android:textColor="#6B4423"
+            android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvLbOfflineNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/arimo_regular"
+        android:gravity="center"
+        android:text="@string/hl_lb_offline_notice"
+        android:textColor="#8D5524"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="340dp"
+        android:layout_marginTop="10dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLeaderboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_hung_loc_leaderboard" />
+
+        <ProgressBar
+            android:id="@+id/pbLeaderboardLoading"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="#8C1D24"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvLbEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/arimo_regular"
+            android:gravity="center"
+            android:padding="20dp"
+            android:text="@string/hl_lb_empty"
+            android:textColor="#8D5524"
+            android:textSize="13.5sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>
